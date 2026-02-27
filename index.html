@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Cricket Tournament Draw - 6 Teams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .important-note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .important-note h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .important-note p {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .bracket {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .round {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        
+        .round-title {
+            text-align: center;
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            padding: 10px;
+            background: #edf2f7;
+            border-radius: 8px;
+        }
+        
+        .match {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .match:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .match-number {
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .team {
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #2d3748;
+            transition: all 0.2s ease;
+        }
+        
+        .team:hover {
+            background: #edf2f7;
+            border-color: #667eea;
+        }
+        
+        .winner-label {
+            font-size: 0.75em;
+            color: #38a169;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .loser-label {
+            font-size: 0.75em;
+            color: #e53e3e;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .advantage-badge {
+            background: #48bb78;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        .connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            font-size: 1.5em;
+        }
+        
+        .final-match {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border: 3px solid #f59e0b;
+        }
+        
+        .trophy {
+            text-align: center;
+            font-size: 3em;
+            margin-top: 20px;
+        }
+        
+        .summary {
+            margin-top: 40px;
+            padding: 25px;
+            background: #ebf8ff;
+            border-radius: 12px;
+            border-left: 5px solid #3182ce;
+        }
+        
+        .summary h3 {
+            color: #2c5282;
+            margin-bottom: 15px;
+        }
+        
+        .summary ul {
+            list-style-position: inside;
+            color: #2d3748;
+            line-height: 2;
+        }
+        
+        .summary li {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 1200px) {
+            .bracket {
+                flex-direction: column;
+            }
+            
+            .connector {
+                transform: rotate(90deg);
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏏 Office Cricket Tournament Draw</h1>
+        <p class="subtitle">6 Teams • 8 Matches • Everyone plays minimum 2 matches</p>
+        
+        <div class="important-note">
+            <h3>🎯 IMPORTANT: Pre-Tournament Draw (Parchian)</h3>
+            <p><strong>Before the tournament starts, conduct a lucky draw (parchian) for all 6 teams.</strong><br>
+            This draw will determine the match-ups and <strong>Team 5 & Team 6 (Match 3) will automatically get the advantage</strong> - the loser of Match 3 goes directly to Quarter Final 2!<br><br>
+            <strong>Draw Result Example:</strong> Team A, Team B, Team C, Team D, Team E, Team F<br>
+            → They become Team 1, Team 2, Team 3, Team 4, Team 5, Team 6 respectively</p>
+        </div>
+
+        <div class="bracket">
+            <!-- Round 1 -->
+            <div class="round">
+                <div class="round-title">Round 1<br><small style="font-size:0.7em; font-weight:normal;">(Initial Matches)</small></div>
+                
+                <div class="match">
+                    <div class="match-number">Match 1</div>
+                    <div class="team">Team 1</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">Team 2</div>
+                    <div class="winner-label">→ Winner: W1 (to Semi-Final)</div>
+                    <div class="loser-label">→ Loser: L1 (to QF1)</div>
+                </div>
+                
+                <div class="match">
+                    <div class="match-number">Match 2</div>
+                    <div class="team">Team 3</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">Team 4</div>
+                    <div class="winner-label">→ Winner: W2 (to Semi-Final)</div>
+                    <div class="loser-label">→ Loser: L2 (to QF1)</div>
+                </div>
+                
+                <div class="match">
+                    <div class="match-number">Match 3</div>
+                    <div class="team">Team 5 <span class="advantage-badge">★ ADVANTAGE</span></div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">Team 6 <span class="advantage-badge">★ ADVANTAGE</span></div>
+                    <div class="winner-label">→ Winner: W3 (to Semi-Final)</div>
+                    <div class="loser-label">→ Loser: L3 (DIRECT to QF2) 🎁</div>
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <!-- Quarter Finals -->
+            <div class="round">
+                <div class="round-title">Quarter Finals</div>
+                
+                <div class="match" style="margin-top: 80px;">
+                    <div class="match-number">Match 4 (QF1)</div>
+                    <div class="team">L1 (Loser Match 1)</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">L2 (Loser Match 2)</div>
+                    <div class="winner-label">→ Winner: WL (to QF2)</div>
+                </div>
+                
+                <div class="match" style="margin-top: 40px;">
+                    <div class="match-number">Match 5 (QF2)</div>
+                    <div class="team">WL (Winner of QF1)</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">L3 (Loser Match 3) 🎁</div>
+                    <div class="winner-label">→ Winner: W4 (to Semi-Final)</div>
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <!-- Semi Finals -->
+            <div class="round">
+                <div class="round-title">Semi Finals</div>
+                
+                <div class="match">
+                    <div class="match-number">Match 6 (SF1)</div>
+                    <div class="team">W1 (Winner Match 1)</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">W4 (Winner QF2)</div>
+                    <div class="winner-label">→ Winner to Final</div>
+                </div>
+                
+                <div class="match">
+                    <div class="match-number">Match 7 (SF2)</div>
+                    <div class="team">W2 (Winner Match 2)</div>
+                    <div style="text-align:center; padding:5px; color:#a0aec0;">VS</div>
+                    <div class="team">W3 (Winner Match 3)</div>
+                    <div class="winner-label">→ Winner to Final</div>
+                </div>
+            </div>
+
+            <div class="connector">→</div>
+
+            <!-- Final -->
+            <div class="round">
+                <div class="round-title">Final</div>
+                
+                <div class="match final-match" style="margin-top: 80px;">
+                    <div class="match-number" style="background:#f59e0b;">Match 8 - FINAL</div>
+                    <div class="team">Winner SF1</div>
+                    <div style="text-align:center; padding:10px; color:#b45309; font-weight:bold; font-size:1.1em;">VS</div>
+                    <div class="team">Winner SF2</div>
+                </div>
+                
+                <div class="trophy">🏆</div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h3>📋 Tournament Summary</h3>
+            <ul>
+                <li><strong>Total Matches:</strong> 8 matches</li>
+                <li><strong>Every team plays:</strong> Minimum 2 matches guaranteed</li>
+                <li><strong>Special Advantage:</strong> Match 3 loser (L3) gets direct entry to Quarter Final 2</li>
+                <li><strong>Pre-Tournament:</strong> Conduct lucky draw (parchian) to assign Team 1-6</li>
+                <li><strong>Teams playing 3 matches:</strong> Winners of Match 1, 2, 3 + One winner from quarter finals</li>
+                <li><strong>Teams playing 4 matches:</strong> Both finalists</li>
+                <li><strong>Format:</strong> Round 1 (3) → Quarter Finals (2) → Semi Finals (2) → Final (1)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
